@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Russian Market | Official Portal</title>
+    <style>
+        :root { 
+            --main: #ff007f; 
+            --dark: #050505; 
+            --panel: #0f0f0f; 
+            --accent: #00d4ff; 
+            --success: #00ff41; 
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--dark); color: #e0e0e0; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { width: 100%; max-width: 400px; padding: 20px; }
+        .page { display: none; width: 100%; text-align: center; }
+        .active { display: block; animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Full Line Animation */
+        @keyframes pulse { 0% { opacity: 0.7; } 50% { opacity: 1; color: var(--accent); } 100% { opacity: 0.7; } }
+        .animate-line { animation: pulse 1.5s infinite; font-weight: bold; }
+
+        .stats-wrapper { display: flex; justify-content: space-between; margin-bottom: 25px; padding: 10px; background: var(--panel); border: 1px solid #222; border-radius: 8px; }
+        .stat { font-size: 0.7em; font-weight: bold; text-transform: uppercase; }
+        .stat span { display: block; font-size: 1.2em; margin-top: 4px; }
+        
+        .brand h1 { color: var(--main); margin: 0; font-size: 1.8em; letter-spacing: 2px; text-transform: uppercase; }
+        .brand p { color: #fff; font-size: 0.8em; margin-bottom: 20px; font-style: italic; }
+        
+        input { width: 100%; padding: 14px; margin: 10px 0; background: #121212; border: 1px solid #333; color: #fff; border-radius: 8px; outline: none; }
+        button { width: 100%; padding: 14px; margin: 10px 0; border: none; cursor: pointer; font-weight: bold; border-radius: 8px; background: linear-gradient(90deg, var(--main), #a00); color: #fff; text-transform: uppercase; }
+        
+        .info-box { font-size: 0.75em; color: #aaa; background: #0a0a0a; padding: 12px; border-radius: 8px; margin: 15px 0; border-left: 3px solid var(--accent); text-align: left; }
+        .pay-btn { background: #111; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #222; cursor: pointer; font-size: 0.85em; transition: 0.3s; }
+        .pay-btn:hover { border-color: var(--main); }
+        .ticker { font-size: 0.75em; color: #fff; padding: 10px; border: 1px dashed #333; margin-bottom: 15px; min-height: 40px; }
+        .highlight-pay { color: #fff; font-size: 1.1em; margin: 10px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="statsTemplate" style="display:none;">
+        <div class="stats-wrapper">
+            <div class="stat">Status<span style="color:var(--success);">ONLINE</span></div>
+            <div class="stat">Server<span id="countryDisplay" style="color:var(--accent);">INDIA</span></div>
+            <div class="stat">Users<span class="live-count" style="color:#ff9800;">...</span></div>
+        </div>
+        <div class="brand">
+            <h1>RUSSIAN MARKET</h1>
+            <p>Fastest card provider - Visa, Mastercard, Amex</p>
+        </div>
+    </div>
+
+    <div id="p1" class="page active">
+        <div class="header-inject"></div>
+        <h2 style="color:var(--accent);">Welcome to Russian Market</h2>
+        <div class="info-box">Access premium banking credentials and non-vbv cards. Instant delivery of Visa/Mastercard/Amex profiles worldwide.</div>
+        <button onclick="showPage('p2')">ENTER SECURE PORTAL</button>
+    </div>
+
+    <div id="p2" class="page">
+        <div class="header-inject"></div>
+        <input type="text" id="lUser" placeholder="Username">
+        <input type="password" id="lPass" placeholder="Password">
+        <button onclick="validateLogin()">SIGN IN</button>
+        <div class="info-box">Securely login to view inventory of Platinum/Corporate cards.</div>
+        <p style="font-size:0.8em; cursor:pointer;" onclick="showPage('p4')"><u>Create New Account</u></p>
+    </div>
+
+    <div id="p3" class="page">
+        <div class="header-inject"></div>
+        <input type="password" id="pin" placeholder="ENTER 4-DIGIT PIN" maxlength="4">
+        <button style="background:var(--accent); color:#000;" onclick="checkPin()">AUTHORIZE</button>
+        <div class="info-box">Enter your 4-digit security PIN to finalize access to our encrypted database.</div>
+    </div>
+
+    <div id="p4" class="page">
+        <div class="header-inject"></div>
+        <input type="text" id="rUser" placeholder="Username">
+        <input type="email" id="rEmail" placeholder="Email Address">
+        <button onclick="validateSignup()">REGISTER</button>
+        <div class="info-box">Register now to get 24/7 access to our premium card shop.</div>
+    </div>
+
+    <div id="pProcessing" class="page">
+        <div class="header-inject"></div>
+        <div id="status-box" style="height:80px; text-align:left; font-size:0.6em; color:var(--success); background:#000; padding:10px; border:1px solid #333;"></div>
+    </div>
+
+    <div id="p5" class="page">
+        <div class="header-inject"></div>
+        <p>Membership Fee: <b>₹1200 / $15</b></p>
+        <div class="pay-btn" onclick="showPage('p6')">💳 UPI Secure Payment</div>
+        <div class="pay-btn" onclick="showPage('p6')" style="color:#f7931a;">₿ Crypto (BTC) Payment</div>
+        <div class="pay-btn" onclick="showPage('p6')" style="color:#26a17b;">💲 USDT Payment</div>
+        <div class="info-box">Payments accepted via UPI, BTC, and USDT. Access granted automatically upon verification.</div>
+    </div>
+
+    <div id="p6" class="page">
+        <div class="header-inject"></div>
+        <div id="ticker" class="ticker">Loading transactions...</div>
+        <div class="highlight-pay">Pay Amount: ₹1200 / $15</div>
+        <div class="info-box" style="text-align:center;">UPI ID: <b>Aaditya120@ptyes</b></div>
+        <input type="text" id="utr" placeholder="Enter Transaction UTR">
+        <button style="background:var(--success); color:#000;" id="verifyBtn" onclick="verifyUtr()">VERIFY PAYMENT</button>
+    </div>
+</div>
+
+<script>
+    let template = document.getElementById('statsTemplate').innerHTML;
+    document.querySelectorAll('.header-inject').forEach(el => el.innerHTML = template);
+    let tapCount = 0;
+
+    const namesIndia = ["Aryan", "Kabir", "Reyansh", "Advik", "Vivaan", "Atharv", "Shaurya", "Kiaan", "Zian", "Darsh", "Arjun", "Ved", "Reyan", "Aayansh", "Pranav", "Krish", "Arav", "Vihaan", "Aditya", "Rohan", "Shivay", "Dhruv", "Sai", "Ayaan", "Yuvan", "Anay", "Kush", "Ishaan", "Avyan", "Hriday"];
+    const namesUSA = ["Liam", "Noah", "Oliver", "James", "Elijah", "William", "Henry", "Lucas", "Benjamin", "Theodore", "Mason", "Levi", "Ethan", "Sebastian", "Jack", "Ezra", "Hudson", "Thomas", "Miles", "Nolan", "Eli", "Austin", "Jaxon", "Ryan", "Carter", "Luke", "Adam", "Nathan", "Isaac", "Caleb"];
+
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function validateLogin() {
+        if(document.getElementById('lUser').value == "" || document.getElementById('lPass').value == "") { alert("Please fill fields"); }
+        else { showPage('p3'); }
+    }
+
+    function validateSignup() {
+        if(document.getElementById('rUser').value == "" || document.getElementById('rEmail').value == "") { alert("Please fill fields"); }
+        else { showPage('p3'); }
+    }
+
+    function checkPin() {
+        if(document.getElementById('pin').value === '0017') {
+            showPage('pProcessing');
+            let box = document.getElementById('status-box'), logs = ["Accessing Database...", "Injecting Encryption...", "Bypassing Firewall..."];
+            let i = 0;
+            let interval = setInterval(() => {
+                box.innerHTML += "> " + logs[i] + " [OK]<br>";
+                i++;
+                if(i >= logs.length) { clearInterval(interval); setTimeout(() => showPage('p5'), 800); }
+            }, 1000); 
+        } else { alert('Access Denied'); }
+    }
+
+    function verifyUtr() {
+        let u = document.getElementById('utr').value;
+        if(u == "") { alert("Enter UTR first"); } 
+        else { 
+            tapCount++;
+            if(tapCount >= 5) {
+                window.open('https://russianmarketstore.github.io/Cc-store/', '_blank'); 
+                tapCount = 0;
+            } else {
+                alert("Verifying Transaction...");
+                setTimeout(() => { alert("Wrong UTR Number"); }, 1000);
+            }
+        }
+    }
+
+    setInterval(() => {
+        let count = Math.floor(Math.random()*(9668-2206)+2206);
+        document.querySelectorAll('.live-count').forEach(e => e.innerText = count);
+        let c = Math.random() > 0.5 ? "INDIA" : "USA";
+        document.querySelectorAll('#countryDisplay').forEach(e => e.innerText = c);
+    }, 2000);
+
+    setInterval(() => {
+        let isIndia = Math.random() > 0.5;
+        let name = isIndia ? namesIndia[Math.floor(Math.random()*namesIndia.length)] : namesUSA[Math.floor(Math.random()*namesUSA.length)];
+        let country = isIndia ? "India" : "USA";
+        let amount = isIndia ? "₹1200" : "$15";
+        document.getElementById('ticker').innerHTML = `<span class="animate-line">Last user ${name} (${country}) purchased access for ${amount}.</span>`;
+    }, 2000);
+</script>
+</body>
+</html>
